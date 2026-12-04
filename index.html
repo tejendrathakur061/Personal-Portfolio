@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tejendra Jadon — Full Stack Developer (MERN)</title>
+    <meta
+      name="description"
+      content="Tejendra Jadon is a full stack developer in Jaipur building web applications with React, Node.js, Express and MongoDB."
+    />
+    <meta name="author" content="Tejendra Jadon" />
+    <meta name="theme-color" content="#0B1120" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tejendra Jadon — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full stack developer working in the MERN stack: React, Node.js, Express and MongoDB."
+    />
+    <meta property="og:image" content="/images/portrait.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tejendra Jadon",
+        "jobTitle": "Full Stack Developer",
+        "email": "mailto:tejendrathakur061@gmail.com",
+        "telephone": "+91 8000478219",
+        "url": "https://github.com/tejendrathakur061",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jaipur",
+          "addressRegion": "Rajasthan",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/tejendra-jadon",
+          "https://github.com/tejendrathakur061"
+        ],
+        "knowsAbout": [
+          "React.js",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "JavaScript",
+          "Tailwind CSS"
+        ]
+      }
+    </script>
+
+    <script>
+      // Runs before paint so the saved theme never flashes on load.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
