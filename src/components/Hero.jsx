@@ -69,8 +69,8 @@ export default function Hero() {
             <div className="glass relative rounded-[2rem] p-2 shadow-lift">
               <img
                 src="/images/portrait.png"
-                width="422"
-                height="422"
+                width="800"
+                height="800"
                 alt="Portrait of Tejendra Jadon"
                 className="aspect-square w-full rounded-[1.65rem] object-cover"
               />

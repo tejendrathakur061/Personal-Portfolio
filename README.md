@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/images/portrait.png" alt="Tejendra Jadon" width="120" height="120" />
+
 # Tejendra Jadon · Portfolio
 
 **MERN full stack developer — React interfaces, Node/Express APIs, MongoDB data.**
