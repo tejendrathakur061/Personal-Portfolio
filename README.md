@@ -8,6 +8,8 @@
 
 A single-page portfolio built by hand: no page builder, no template, no UI kit shipped as-is.
 
+[![Live site](https://img.shields.io/badge/Live_site-personal--portfolio--theta--two--97.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://personal-portfolio-theta-two-97.vercel.app/)
+
 [![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite_5-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_3-0EA5E9?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -60,8 +62,8 @@ light/dark theme that both meet WCAG AA contrast.
 
 ```bash
 # 1. Clone
-git clone https://github.com/tejendrathakur061/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/tejendrathakur061/Personal-Portfolio.git
+cd Personal-Portfolio
 
 # 2. Install
 npm install
@@ -140,6 +142,8 @@ Both palettes hold at least 4.5:1 for body text and meta labels, and the accent 
 for reduced motion.
 
 ## ☁️ Deployment
+
+Live site: **https://personal-portfolio-theta-two-97.vercel.app/**
 
 The project is a static Vite build, so any static host works. For Vercel:
 
