@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,8 @@
       content="Tejendra Jadon is a full stack developer in Jaipur building web applications with React, Node.js, Express and MongoDB."
     />
     <meta name="author" content="Tejendra Jadon" />
-    <meta name="theme-color" content="#0B1120" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F6F3EC" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Tejendra Jadon — Full Stack Developer" />
@@ -48,24 +49,6 @@
           "Tailwind CSS"
         ]
       }
-    </script>
-
-    <script>
-      // Runs before paint so the saved theme never flashes on load.
-      ;(function () {
-        try {
-          var stored = localStorage.getItem('theme')
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
-          document.documentElement.setAttribute('data-theme', theme)
-        } catch (error) {
-          document.documentElement.setAttribute('data-theme', 'dark')
-        }
-      })()
     </script>
   </head>
   <body>

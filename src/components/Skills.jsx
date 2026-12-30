@@ -1,57 +1,8 @@
-import { Code2, Database, MonitorSmartphone, Sparkles, Webhook, Wrench } from 'lucide-react'
-import {
-  SiAnthropic,
-  SiCss,
-  SiExpress,
-  SiGit,
-  SiGithub,
-  SiGooglegemini,
-  SiHtml5,
-  SiJavascript,
-  SiJsonwebtokens,
-  SiMongodb,
-  SiNodedotjs,
-  SiPostman,
-  SiReact,
-  SiRedux,
-  SiTailwindcss,
-  SiVercel,
-} from 'react-icons/si'
-import { VscVscode } from 'react-icons/vsc'
+import { Code2 } from 'lucide-react'
 import { about, skillGroups } from '../data/resume'
 import Section from './ui/Section'
 import { Reveal, Stagger, StaggerItem } from './ui/motion'
-
-const GROUP_ICONS = {
-  code: Code2,
-  frontend: MonitorSmartphone,
-  backend: Database,
-  tools: Wrench,
-}
-
-const SKILL_ICONS = {
-  javascript: SiJavascript,
-  html: SiHtml5,
-  css: SiCss,
-  react: SiReact,
-  redux: SiRedux,
-  tailwind: SiTailwindcss,
-  responsive: MonitorSmartphone,
-  node: SiNodedotjs,
-  express: SiExpress,
-  rest: Webhook,
-  jwt: SiJsonwebtokens,
-  mongodb: SiMongodb,
-  nosql: Database,
-  git: SiGit,
-  github: SiGithub,
-  vscode: VscVscode,
-  postman: SiPostman,
-  vercel: SiVercel,
-  chatgpt: Sparkles,
-  claude: SiAnthropic,
-  gemini: SiGooglegemini,
-}
+import { GROUP_ICONS, SKILL_ICONS } from './ui/skillIcons'
 
 export default function Skills() {
   return (
@@ -61,30 +12,65 @@ export default function Skills() {
       title="The stack I work in."
       description="Grouped by where it sits in the build, not by how confident I feel about it."
     >
-      <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {skillGroups.map((group) => {
+      <Stagger className="grid gap-4 sm:grid-cols-2" step={0.06}>
+        {skillGroups.map((group, index) => {
           const GroupIcon = GROUP_ICONS[group.icon] ?? Code2
+          const isDark = index === 1
 
           return (
-            <StaggerItem key={group.title}>
-              <article className="glass h-full rounded-3xl p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-card">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl border border-accent/20 bg-accent/10 text-accent">
-                  <GroupIcon size={20} aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-base font-semibold tracking-tight">{group.title}</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
+            <StaggerItem key={group.title} className="h-full">
+              <article
+                className={[
+                  'group relative flex h-full flex-col rounded-2xl p-5 transition duration-300 hover:-translate-y-0.5 sm:p-6',
+                  isDark
+                    ? 'bg-brand text-cream shadow-lift'
+                    : 'card hover:shadow-card',
+                ].join(' ')}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={[
+                        'grid h-9 w-9 shrink-0 place-items-center rounded-xl transition duration-300',
+                        isDark
+                          ? 'bg-accent text-white'
+                          : 'bg-brand text-cream group-hover:bg-accent',
+                      ].join(' ')}
+                    >
+                      <GroupIcon size={16} aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-xl leading-none sm:text-2xl">
+                      {group.title}
+                    </h3>
+                  </div>
+                  <span
+                    className={[
+                      'text-[0.6rem] font-bold tabular-nums tracking-[0.14em]',
+                      isDark ? 'text-[#F3B08F]' : 'text-accent',
+                    ].join(' ')}
+                  >
+                    0{index + 1}
+                  </span>
+                </div>
+
+                <ul className="mt-4 flex flex-wrap gap-1.5">
                   {group.items.map((item) => {
                     const SkillIcon = SKILL_ICONS[item.icon] ?? Code2
 
                     return (
                       <li
                         key={item.name}
-                        className="chip gap-2 py-2 transition duration-300 hover:border-accent/40 hover:text-text"
+                        className={[
+                          'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.7rem] font-medium transition duration-300',
+                          isDark
+                            ? 'border-cream/15 bg-cream/[0.06] text-cream/90 hover:border-[#F3B08F]/60 hover:bg-cream/10'
+                            : 'border-border bg-bg text-text/85 hover:border-accent/50 hover:text-text',
+                        ].join(' ')}
                       >
                         <SkillIcon
-                          size={14}
+                          size={12}
                           aria-hidden="true"
-                          className="shrink-0 text-accent"
+                          className={`shrink-0 ${isDark ? 'text-[#F3B08F]' : 'text-accent'}`}
                         />
                         {item.name}
                       </li>
@@ -97,9 +83,9 @@ export default function Skills() {
         })}
       </Stagger>
 
-      <Reveal className="mt-8">
-        <div className="glass flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl px-5 py-4">
-          <span className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-accent">
+      <Reveal className="mt-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-dashed border-border px-4 py-3">
+          <span className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-accent">
             Working style
           </span>
           <span aria-hidden="true" className="hidden h-px w-6 bg-border sm:block" />

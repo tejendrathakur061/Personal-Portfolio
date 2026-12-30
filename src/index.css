@@ -3,43 +3,20 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------------------
-   Design tokens — deep navy / charcoal / electric blue.
+   Design tokens — warm paper, ink and terracotta. Light theme only.
    Channels are space separated so Tailwind's `rgb(var(--x) / a)` colours keep
    opacity modifiers working (border-accent/40, bg-surface/60, ...).
 --------------------------------------------------------------------------- */
-:root,
-[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: 11 17 32; /* #0B1120 */
-  --surface: 17 24 39; /* #111827 */
-  --text: 248 250 252; /* #F8FAFC */
-  --muted: 148 163 184; /* #94A3B8 — 7.3:1 on navy */
-  --accent: 59 130 246; /* #3B82F6 — 5.1:1 on navy */
-  --border: 30 41 59; /* #1E293B */
-
-  --glass: rgba(255, 255, 255, 0.045);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glow-a: rgba(59, 130, 246, 0.2);
-  --glow-b: rgba(37, 99, 235, 0.12);
-  --grid-line: rgba(148, 163, 184, 0.07);
-  --name-gradient: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-}
-
-[data-theme='light'] {
+:root {
   color-scheme: light;
-  --bg: 248 250 252; /* #F8FAFC */
-  --surface: 255 255 255;
-  --text: 11 17 32; /* #0B1120 */
-  --muted: 71 85 105; /* #475569 — 7.5:1 */
-  --accent: 29 78 216; /* #1D4ED8 — 6.3:1 */
-  --border: 226 232 240; /* #E2E8F0 */
-
-  --glass: rgba(255, 255, 255, 0.75);
-  --glass-border: rgba(15, 23, 42, 0.08);
-  --glow-a: rgba(59, 130, 246, 0.14);
-  --glow-b: rgba(37, 99, 235, 0.08);
-  --grid-line: rgba(15, 23, 42, 0.06);
-  --name-gradient: linear-gradient(180deg, #0b1120 0%, #334155 100%);
+  --bg: 246 243 236; /* #F6F3EC warm paper */
+  --surface: 255 255 255; /* #FFFFFF */
+  --text: 20 17 15; /* #14110F ink */
+  --muted: 91 85 76; /* #5B554C — 6.6:1 on paper */
+  --accent: 194 65 12; /* #C2410C terracotta — 4.7:1 on paper */
+  --border: 227 221 209; /* #E3DDD1 */
+  --ink: 20 17 15; /* #14110F dark panels */
+  --cream: 246 243 236; /* #F6F3EC text on ink */
 }
 
 @layer base {
@@ -74,7 +51,7 @@
   }
 
   ::selection {
-    background: rgb(var(--accent) / 0.3);
+    background: rgb(var(--accent) / 0.22);
     color: rgb(var(--text));
   }
 }
@@ -84,38 +61,38 @@
     @apply mx-auto w-full max-w-content px-5 sm:px-8;
   }
 
-  /* Ambient light behind the whole page; fixed so it never scrolls away. */
+  /* Soft warm light fixed behind the page. */
   .page-aurora {
     position: fixed;
     inset: 0;
     z-index: -10;
     pointer-events: none;
     background-image:
-      radial-gradient(70rem 55rem at 12% -12%, var(--glow-a), transparent 62%),
-      radial-gradient(55rem 45rem at 95% 0%, var(--glow-b), transparent 60%);
+      radial-gradient(60rem 45rem at 88% -10%, rgba(194, 65, 12, 0.1), transparent 62%),
+      radial-gradient(50rem 40rem at 0% 8%, rgba(214, 180, 120, 0.16), transparent 60%);
   }
 
-  .grid-pattern {
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 72px 72px;
-    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 10%, transparent 78%);
-    mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000 10%, transparent 78%);
+  /* Fine paper grain over the whole page. */
+  .page-grain {
+    position: fixed;
+    inset: 0;
+    z-index: -9;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .glass {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+  .dot-pattern {
+    background-image: radial-gradient(rgba(20, 17, 15, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
-  .text-name {
-    background-image: var(--name-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .card {
+    @apply rounded-[1.75rem] border border-border bg-surface shadow-card;
+  }
+
+  .ink-card {
+    @apply rounded-[2rem] bg-brand text-cream shadow-lift;
   }
 
   .btn {
@@ -123,14 +100,48 @@
   }
 
   .btn-primary {
-    @apply bg-brand text-white shadow-glow hover:-translate-y-0.5 hover:bg-brand-strong;
+    @apply bg-brand text-cream shadow-lift hover:-translate-y-0.5 hover:bg-brand-strong;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white hover:-translate-y-0.5 hover:bg-accent-strong;
   }
 
   .btn-ghost {
-    @apply border border-border bg-surface/60 text-text hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface;
+    @apply border border-border bg-surface text-text hover:-translate-y-0.5 hover:border-text/30 hover:shadow-card;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted;
+    @apply inline-flex items-center rounded-full border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted;
+  }
+}
+
+/* Skill ticker in the hero. The track holds two copies of the list. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.marquee-flip .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }

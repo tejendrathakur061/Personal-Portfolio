@@ -25,7 +25,7 @@ A single-page portfolio built by hand: no page builder, no template, no UI kit s
 A focused, one-page portfolio for a full stack developer: the story up top, the tooling and
 experience in the middle, shipped projects and contact details at the bottom. Built as a real
 front-end codebase — component boundaries, a single content source, accessible navigation and a
-light/dark theme that both meet WCAG AA contrast.
+warm, light-only editorial theme that meets WCAG AA contrast.
 
 - **One page, seven sections** — hero, about, skills, experience, projects, education, contact.
 - **Content lives in one file** (`src/data/resume.js`), so copy changes never touch layout code.
@@ -52,10 +52,10 @@ light/dark theme that both meet WCAG AA contrast.
 | --- | --- |
 | **UI** | React 18 (JavaScript, `.jsx`), React DOM |
 | **Build** | Vite 5 with `@vitejs/plugin-react` |
-| **Styling** | Tailwind CSS 3 + a small set of CSS custom properties for theming |
+| **Styling** | Tailwind CSS 3 + a small set of CSS custom properties for colour tokens |
 | **Motion** | Framer Motion for reveal, stagger and menu transitions |
 | **Icons** | `lucide-react` for UI icons, `react-icons` for technology brand marks |
-| **Type** | Plus Jakarta Sans Variable, self-hosted via `@fontsource-variable` |
+| **Type** | Instrument Serif (display), Fraunces (About section), Plus Jakarta Sans Variable (body), self-hosted via `@fontsource` |
 | **Quality** | Semantic HTML, ARIA where it earns its place, reduced-motion and contrast checks |
 
 ## 🚀 Getting started
@@ -90,7 +90,7 @@ npm run preview    # serve the build locally
 
 ```text
 .
-├── index.html                 # document shell + pre-paint theme script
+├── index.html                 # document shell + SEO meta and JSON-LD
 ├── public/
 │   ├── images/                # portrait and project imagery
 │   └── resume.pdf             # downloadable résumé
@@ -99,7 +99,7 @@ npm run preview    # serve the build locally
 │   ├── main.jsx               # React root, font import, motion config
 │   ├── index.css              # design tokens, base styles, component classes
 │   ├── components/
-│   │   ├── Header.jsx         # sticky nav, theme toggle, CTA
+│   │   ├── Header.jsx         # sticky pill nav, monogram, CTA
 │   │   ├── MobileNav.jsx      # focus-trapped full-screen menu
 │   │   ├── Hero.jsx           # headline, actions, portrait
 │   │   ├── About.jsx          # background + fact list
@@ -116,8 +116,7 @@ npm run preview    # serve the build locally
 │   ├── data/
 │   │   └── resume.js          # single source of truth for all content
 │   └── hooks/
-│       ├── useActiveSection.js# scroll-spy for the nav
-│       └── useTheme.js        # persisted light/dark preference
+│       └── useActiveSection.js# scroll-spy for the nav
 ├── tailwind.config.js
 ├── postcss.config.js
 └── vite.config.js
@@ -125,20 +124,23 @@ npm run preview    # serve the build locally
 
 ## 🎨 Design system
 
+The site is light-only: warm paper, ink and terracotta. There is no dark theme.
 Colours are CSS channels in `src/index.css`, consumed by Tailwind as `rgb(var(--token) / alpha)`,
-so opacity modifiers work in both themes.
+so opacity modifiers work everywhere.
 
-| Token | Dark | Light |
-| --- | --- | --- |
-| `--bg` | `#0B1120` | `#F8FAFC` |
-| `--surface` | `#111827` | `#FFFFFF` |
-| `--text` | `#F8FAFC` | `#0B1120` |
-| `--muted` | `#94A3B8` | `#475569` |
-| `--accent` | `#3B82F6` | `#1D4ED8` |
-| `--border` | `#1E293B` | `#E2E8F0` |
+| Token | Value |
+| --- | --- |
+| `--bg` | `#F6F3EC` warm paper |
+| `--surface` | `#FFFFFF` |
+| `--text` | `#14110F` ink |
+| `--muted` | `#5B554C` |
+| `--accent` | `#C2410C` terracotta |
+| `--border` | `#E3DDD1` |
+| `--ink` | `#14110F` dark panels |
+| `--cream` | `#F6F3EC` text on ink |
 
-Both palettes hold at least 4.5:1 for body text and meta labels, and the accent stays above
-5:1 against its background. Motion is opt-out: every animation is skipped when the visitor asks
+Body text and meta labels hold at least 4.5:1 on the paper background, and white text on the
+accent colour stays above 5:1. Motion is opt-out: every animation is skipped when the visitor asks
 for reduced motion.
 
 ## ☁️ Deployment

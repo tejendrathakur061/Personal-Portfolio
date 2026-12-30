@@ -8,21 +8,22 @@
 export const profile = {
   name: 'Tejendra Jadon',
   role: 'Full Stack Developer',
-  focus: 'MERN stack',
+  focus: 'MERN',
   // TODO: the resume never states a location. Jaipur is inferred from both
   // employers and the university — correct it if that is wrong.
-  location: 'Jaipur, India',
+  location: 'India',
   email: 'tejendrathakur061@gmail.com',
   phone: '+91 8000478219',
   phoneHref: 'tel:+918000478219',
   resumeFile: '/resume.pdf',
   headline:
-    'MERN full stack developer crafting fast, accessible, production-ready web apps. From pixel to database, end to end.',
+    'MERN stack developer building full-stack web apps with MongoDB, Express.js, React.js and Node.js. From pixel to database, end to end.',
   // Two beats of one line, styled separately in the hero.
   tagline: ['Interfaces that stay clean.', 'APIs that hold up.'],
   availability: 'Immediate joiner',
   experienceYears: '6 months – 1 year',
   focusAreas: 'Full stack development',
+  roles: ['MERN stack', 'Full stack', 'Backend', 'Frontend'],
 }
 
 export const navLinks = [
@@ -36,8 +37,9 @@ export const navLinks = [
 
 export const about = {
   paragraphs: [
-    "I'm a full stack developer working in the MERN stack. Right now I'm interning at Vidhema Technologies in Jaipur, where most of my work sits between the interface and the API: React and Tailwind on the front, Node, Express and MongoDB behind it.",
-    'Before that I trained as a MERN stack developer at AU Future Skill Academy, building responsive applications and REST APIs end to end. I care about readable code, layouts that hold up on a phone, and authentication and data flows that still behave once real users touch them.',
+    "I'm a full-stack MERN developer, currently interning at Vidhema Technologies in Jaipur. My work spans the interface and the API: React and Tailwind on the front, Node, Express and MongoDB behind it.",
+    'I trained as a MERN stack developer at AU Future Skill Academy, building responsive apps and REST APIs end to end. I focus on readable code, layouts that hold up on phones, and auth and data flows that stay reliable in production.',
+    'On the backend I work with JWT, Google authentication, HttpOnly cookies and role-based access control. I integrate Cloudinary, Multer and Nodemailer, and deploy frontends on Vercel and backends on Render.',
   ],
   softSkills: [
     'Effective communication',
@@ -83,7 +85,11 @@ export const skillGroups = [
       { name: 'Express.js', icon: 'express' },
       { name: 'RESTful APIs', icon: 'rest' },
       { name: 'JWT authentication', icon: 'jwt' },
+      { name: 'OAuth 2.0', icon: 'oauth' },
+      { name: 'HttpOnly cookies', icon: 'cookie' },
+      { name: 'Role-based access control', icon: 'rbac' },
       { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'Mongoose', icon: 'mongoose' },
       { name: 'NoSQL', icon: 'nosql' },
     ],
   },
@@ -96,6 +102,10 @@ export const skillGroups = [
       { name: 'VS Code', icon: 'vscode' },
       { name: 'Postman', icon: 'postman' },
       { name: 'Vercel', icon: 'vercel' },
+      { name: 'Render', icon: 'render' },
+      { name: 'Cloudinary', icon: 'cloudinary' },
+      { name: 'Multer', icon: 'upload' },
+      { name: 'Nodemailer', icon: 'mail' },
       { name: 'ChatGPT', icon: 'chatgpt' },
       { name: 'Claude', icon: 'claude' },
       { name: 'Gemini', icon: 'gemini' },
@@ -112,9 +122,10 @@ export const experience = [
     start: '2026-09',
     current: true,
     bullets: [
-      'Work on full-stack web application development using the MERN stack.',
-      'Develop responsive interfaces with React.js and Tailwind CSS.',
-      'Build RESTful APIs and integrate backend services with Node.js, Express.js and MongoDB.',
+      'Contributing to full-stack web development using the MERN stack (MongoDB, Express.js, React.js and Node.js).',
+      'Working on the development of PowerFit India, a company fitness website.',
+      'Developing responsive and reusable user interfaces using React.js and Tailwind CSS.',
+      'Contributing to backend development, RESTful API integration and MongoDB database operations using Node.js, Express.js and MongoDB.',
     ],
   },
   {
@@ -125,13 +136,13 @@ export const experience = [
     start: '2026-04',
     current: false,
     bullets: [
-      'Completed hands-on training in full-stack development with the MERN stack.',
-      'Developed responsive web applications and RESTful APIs.',
-      'Gained practical experience in frontend–backend integration and MongoDB database management.',
+      'Completed three-month practical training in MongoDB, Express.js, React.js and Node.js (MERN stack).',
+      'Practiced developing responsive web applications and RESTful APIs.',
+      'Gained practical knowledge of frontend–backend integration and MongoDB database management.',
     ],
   },
   {
-    role: 'React Developer',
+    role: 'React Developer Intern',
     company: 'Celebal Technologies',
     location: 'Jaipur (Remote)',
     period: 'May 2025 – Jul 2025',
@@ -147,6 +158,33 @@ export const experience = [
 
 export const projects = [
   {
+    slug: 'plotvista',
+    title: 'PlotVista',
+    badge: 'Real estate',
+    summary:
+      'A full-stack real-estate platform with buyer, seller and admin workflows. Property listings move through draft, pending review and active states with seller verification and admin approval, and users get secure sign-in plus multi-device session management. React and Vite on the front, Node, Express, MongoDB and Mongoose behind it.',
+    image: '/images/plotvista.jpg',
+    imageAlt: 'Interior of a listed luxury apartment from the PlotVista project',
+    tech: [
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+      'OAuth 2.0',
+      'Cloudinary',
+      'Multer',
+      'Nodemailer',
+    ],
+    links: [
+      { label: 'Live demo', href: 'https://plot-vista.vercel.app', icon: 'external' },
+      { label: 'GitHub', href: 'https://github.com/tejendrathakur061/PlotVista', icon: 'github' },
+    ],
+  },
+  {
     slug: 'powerfit-india',
     title: 'PowerFit India',
     badge: 'Company project',
@@ -160,20 +198,6 @@ export const projects = [
     ],
   },
   {
-    slug: 'plotvista',
-    title: 'PlotVista',
-    badge: 'Real estate',
-    summary:
-      'A real-estate discovery and advisory platform: curated listings, verified advisors and a guided selling flow that puts trust gates ahead of volume. React and Vite on the front, Node, Express and MongoDB behind it.',
-    image: '/images/plotvista.jpg',
-    imageAlt: 'Interior of a listed luxury apartment from the PlotVista project',
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
-    links: [
-      { label: 'Live demo', href: 'https://plot-vista.vercel.app', icon: 'external' },
-      { label: 'GitHub', href: 'https://github.com/tejendrathakur061/PlotVista', icon: 'github' },
-    ],
-  },
-  {
     slug: 'devtinder',
     title: 'DevTinder',
     summary:
@@ -182,7 +206,6 @@ export const projects = [
     imageAlt: 'Interface mockup of the DevTinder developer networking app',
     tech: ['React', 'Vite', 'Express', 'MongoDB', 'Mongoose'],
     links: [
-      { label: 'Live demo', href: 'https://dev-tinder-gray.vercel.app', icon: 'external' },
       { label: 'GitHub', href: 'https://github.com/tejendrathakur061/DevTinder', icon: 'github' },
     ],
   },
@@ -203,11 +226,16 @@ export const projects = [
 export const education = [
   {
     degree: 'Bachelor in Computer Application (BCA)',
-    school: 'Rajasthan University, Jaipur',
+    school: 'University of Rajasthan, Jaipur',
     period: '2023 – 2026',
   },
   {
-    degree: 'High School',
+    degree: 'Senior Secondary (12th)',
+    school: 'Rajasthan Board of Secondary Education',
+    period: '2022 – 2023',
+  },
+  {
+    degree: 'High School (10th)',
     school: 'Rajasthan Board of Secondary Education',
     period: '2020 – 2021',
   },

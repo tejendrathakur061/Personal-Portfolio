@@ -65,33 +65,36 @@ export default function MobileNav({ open, onClose }) {
           transition={{ duration: 0.2, ease: 'easeOut' }}
         >
           <div className="container-content flex min-h-full flex-col">
-            <div className="flex items-center justify-between py-4">
-              <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">
-                Menu
-              </span>
+            <div className="flex items-center justify-between py-5">
+              <span className="font-display text-2xl leading-none">Menu</span>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-surface/60 text-muted transition duration-300 hover:border-accent/50 hover:text-text"
+                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-surface text-text transition duration-300 hover:border-text/30"
               >
                 <X size={18} aria-hidden="true" />
               </button>
             </div>
 
-            <nav aria-label="Mobile" className="mt-6">
-              <ul className="flex flex-col gap-1.5">
-                {navLinks.map((link) => (
-                  <li key={link.href}>
+            <nav aria-label="Mobile" className="mt-4">
+              <ul className="flex flex-col">
+                {navLinks.map((link, index) => (
+                  <li key={link.href} className="border-b border-border">
                     <a
                       href={link.href}
                       onClick={onClose}
-                      className="group flex items-center justify-between rounded-2xl border border-transparent px-4 py-4 text-2xl font-semibold tracking-tight transition duration-300 hover:border-border hover:bg-surface/60"
+                      className="group flex items-center justify-between py-4"
                     >
-                      {link.label}
+                      <span className="flex items-baseline gap-3">
+                        <span className="text-xs font-bold tabular-nums text-accent">
+                          0{index + 1}
+                        </span>
+                        <span className="font-display text-4xl leading-none">{link.label}</span>
+                      </span>
                       <ArrowUpRight
-                        size={20}
+                        size={22}
                         aria-hidden="true"
                         className="text-muted transition duration-300 group-hover:-translate-y-0.5 group-hover:text-accent"
                       />
