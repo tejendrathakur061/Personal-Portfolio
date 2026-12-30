@@ -112,7 +112,8 @@ npm run preview    # serve the build locally
 │   │   ├── SocialLinks.jsx    # shared social row
 │   │   └── ui/
 │   │       ├── Section.jsx    # eyebrow, title, description wrapper
-│   │       └── motion.jsx     # Reveal / Stagger primitives
+│   │       ├── motion.jsx     # Reveal / Stagger primitives
+│   │       └── skillIcons.js  # shared icon maps for hero and skills
 │   ├── data/
 │   │   └── resume.js          # single source of truth for all content
 │   └── hooks/
@@ -136,7 +137,7 @@ so opacity modifiers work everywhere.
 | `--muted` | `#5B554C` |
 | `--accent` | `#C2410C` terracotta |
 | `--border` | `#E3DDD1` |
-| `--ink` | `#14110F` dark panels |
+| `--ink` | `#14110F` ink panels (buttons, cards) |
 | `--cream` | `#F6F3EC` text on ink |
 
 Body text and meta labels hold at least 4.5:1 on the paper background, and white text on the
