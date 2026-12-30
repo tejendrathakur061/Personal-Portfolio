@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// Facts on this page come from TejendraJadonCV.pdf, plus the live sites and
+// Facts on this page come from Tejendra_Resume.pdf, plus the live sites and
 // GitHub repositories listed under the projects below.
 // Anything the resume does not state is marked TODO. Do not replace a TODO with
 // a guess.
@@ -182,6 +182,7 @@ export const projects = [
     imageAlt: 'Interior of a listed luxury apartment from the PlotVista project',
     tech: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
     links: [
+      { label: 'Live demo', href: 'https://plot-vista.vercel.app', icon: 'external' },
       { label: 'GitHub', href: 'https://github.com/tejendrathakur061/PlotVista', icon: 'github' },
     ],
   },
