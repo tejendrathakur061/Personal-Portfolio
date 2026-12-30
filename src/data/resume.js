@@ -160,19 +160,6 @@ export const projects = [
     ],
   },
   {
-    slug: 'devtinder',
-    title: 'DevTinder',
-    summary:
-      'A developer networking app: find other developers, share a profile, and turn mutual interest into connections.',
-    image: '/images/devtinder.jpg',
-    imageAlt: 'Interface mockup of the DevTinder developer networking app',
-    tech: ['React', 'Vite', 'Express', 'MongoDB', 'Mongoose'],
-    links: [
-      { label: 'Live demo', href: 'https://dev-tinder-gray.vercel.app', icon: 'external' },
-      { label: 'GitHub', href: 'https://github.com/tejendrathakur061/DevTinder', icon: 'github' },
-    ],
-  },
-  {
     slug: 'plotvista',
     title: 'PlotVista',
     badge: 'Real estate',
@@ -184,6 +171,19 @@ export const projects = [
     links: [
       { label: 'Live demo', href: 'https://plot-vista.vercel.app', icon: 'external' },
       { label: 'GitHub', href: 'https://github.com/tejendrathakur061/PlotVista', icon: 'github' },
+    ],
+  },
+  {
+    slug: 'devtinder',
+    title: 'DevTinder',
+    summary:
+      'A developer networking app: find other developers, share a profile, and turn mutual interest into connections.',
+    image: '/images/devtinder.jpg',
+    imageAlt: 'Interface mockup of the DevTinder developer networking app',
+    tech: ['React', 'Vite', 'Express', 'MongoDB', 'Mongoose'],
+    links: [
+      { label: 'Live demo', href: 'https://dev-tinder-gray.vercel.app', icon: 'external' },
+      { label: 'GitHub', href: 'https://github.com/tejendrathakur061/DevTinder', icon: 'github' },
     ],
   },
   {
