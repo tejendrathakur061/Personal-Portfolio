@@ -110,10 +110,6 @@
   .btn-ghost {
     @apply border border-border bg-surface text-text hover:-translate-y-0.5 hover:border-text/30 hover:shadow-card;
   }
-
-  .chip {
-    @apply inline-flex items-center rounded-full border border-border bg-bg px-3 py-1.5 text-xs font-medium text-muted;
-  }
 }
 
 /* Skill ticker in the hero. The track holds two copies of the list. */
